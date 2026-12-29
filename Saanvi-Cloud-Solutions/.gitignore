@@ -1,0 +1,7 @@
+.env
+storage/logs/*.log
+storage/private/resumes/*
+!storage/private/resumes/.gitkeep
+public/uploads/media/*
+!public/uploads/media/.gitkeep
+!public/uploads/.htaccess

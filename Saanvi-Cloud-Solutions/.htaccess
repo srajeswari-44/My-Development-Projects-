@@ -1,0 +1,27 @@
+# ---------------------------------------------------------------------
+# Root .htaccess – used when Apache's document root is the project folder
+# (XAMPP: htdocs/saanvi-cloud-solutions). Everything is served from /public,
+# so app/, config/, storage/, database/ and .env are never reachable.
+# In production, point the document root to /public instead.
+# ---------------------------------------------------------------------
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # Block direct access to sensitive files anywhere
+    RewriteRule (^|/)\.(env|git|htaccess) - [F,L]
+    RewriteRule ^(app|config|database|storage|routes|resources|docs|tools)(/|$) - [F,L]
+    # Home page: go straight to the front controller. Rewriting "/" to the
+    # folder "public/" depends on DirectoryIndex, which some shared hosts
+    # (InfinityFree) do not apply after a rewrite and answer with 403.
+    RewriteRule ^$ public/index.php [L]
+    RewriteRule ^index\.php$ public/index.php [L]
+    # Route everything else into /public
+    RewriteCond %{REQUEST_URI} !/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+<FilesMatch "^\.|\.(env|sql|md|log|lock|json|ini|sh)$">
+    Require all denied
+</FilesMatch>
